@@ -121,6 +121,74 @@ app.post('/autores', async(req,res)=>{
     }
 });
 
+app.delete('/categorias/:id', async(req,res)=>{
+    try{
+        const{id}=req.params;
+
+        const result=await pool.query(
+            'delete from categorias where id=$1 returning *',
+            [id]
+        );
+
+        if(result.rowCount === 0){
+            return res.status(404).json({message: 'categoria no encontrado'});
+        }
+
+        res.json({
+            message: 'categoria eliminado correctamente',
+            categoria: result.rows[0]
+        });
+
+    } catch (error) {
+        res.status(500).json({error: error.message});
+    }
+});
+
+app.delete('/autores/:id', async(req,res)=>{
+    try{
+        const{id}=req.params;
+
+        const result=await pool.query(
+            'delete from autores where id=$1 returning *',
+            [id]
+        );
+
+        if(result.rowCount === 0){
+            return res.status(404).json({message: 'autor no encontrado'});
+        }
+
+        res.json({
+            message: 'Autor eliminado correctamente',
+            autor: result.rows[0]
+        });
+
+    } catch (error) {
+        res.status(500).json({error: error.message});
+    }
+});
+
+app.delete('/estudiantes/:id', async(req,res)=>{
+    try{
+        const{id}=req.params;
+
+        const result=await pool.query(
+            'delete from estudiantes where id=$1 returning *',
+            [id]
+        );
+
+        if(result.rowCount === 0){
+            return res.status(404).json({message: 'estudiante no encontrado'});
+        }
+
+        res.json({
+            message: 'estudiante eliminado correctamente',
+            estudiante: result.rows[0]
+        });
+
+    } catch (error) {
+        res.status(500).json({error: error.message});
+    }
+});
 
 
 //para saber si esta funcionando
